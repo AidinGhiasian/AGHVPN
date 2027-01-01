@@ -21,6 +21,7 @@
 !/test/**
 !/scripts/**
 !/assets/fonts/**
+!/assets/brand/**
 !/assets/icons/**
 !/assets/dns/
 !/assets/dns/**
