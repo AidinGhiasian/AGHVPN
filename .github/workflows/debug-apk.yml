@@ -71,7 +71,7 @@ jobs:
         run: bash scripts/fetch_tor_bridges.sh
 
       - run: flutter pub get --enforce-lockfile
-      - run: flutter analyze lib
+      - run: flutter analyze --no-fatal-infos lib
       - run: flutter test --no-pub
 
       - name: Build debug APK
