@@ -46,17 +46,17 @@ jobs:
           "$SDKM" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
 
       - name: Psiphon tunnel core (built from source with the NDK)
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
-        run: bash scripts/build_psiphon.sh
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/28.2.13676358"
+          bash scripts/build_psiphon.sh
 
       - name: Tor and lyrebird (hash-checked)
         run: bash scripts/fetch_tor.sh
 
       - name: Xray core AAR (built from core/ with gomobile)
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
-        run: bash scripts/build_core.sh
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/28.2.13676358"
+          bash scripts/build_core.sh
 
       - name: Routing data
         run: bash scripts/fetch_geo.sh
